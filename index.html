@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ireland High-Growth Firm Analysis | WHU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+/* ══════════════════════════ WHU DESIGN SYSTEM ══════════════════════════ */
+:root {
+  --whu-blue: #054696;
+  --whu-blue-dark: #033370;
+  --whu-light-blue: #00A5DC;
+  --whu-orange: #EB5A0A;
+  --whu-orange-light: #FF7A33;
+  --whu-green: #1CAD4B;
+  --whu-dark-petrol: #006E78;
+  --whu-petrol: #00AAB9;
+  --whu-yellow: #FFE600;
+  --whu-silver: #E6EBF0;
+  --whu-anthracite: #505459;
+  --white: #FFFFFF;
+  --black: #000000;
+
+  --bg: #F2F4F8;
+  --card: #FFFFFF;
+  --text-1: #0A1628;
+  --text-2: #3D4556;
+  --text-3: #7A8299;
+  --border: #E0E4EB;
+  --border-h: #C5CAD4;
+
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+
+  --s-xs: 0 1px 2px rgba(5,70,150,0.03);
+  --s-sm: 0 1px 3px rgba(5,70,150,0.05), 0 4px 12px rgba(5,70,150,0.03);
+  --s-md: 0 2px 8px rgba(5,70,150,0.06), 0 12px 28px rgba(5,70,150,0.05);
+  --s-lg: 0 4px 16px rgba(5,70,150,0.08), 0 24px 48px rgba(5,70,150,0.06);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ══════════ HERO HEADER ══════════ */
+.hero {
+  background: linear-gradient(135deg, var(--whu-blue) 0%, var(--whu-blue-dark) 50%, #021B3D 100%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,165,220,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(235,90,10,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 44px 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.brand-sep {
+  width: 1px;
+  height: 32px;
+  background: rgba(255,255,255,0.15);
+}
+
+.brand-name {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+  letter-spacing: 0.3px;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-tag {
+  font-size: 10.5px;
+  padding: 5px 13px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.hero-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--whu-green);
+  box-shadow: 0 0 8px rgba(28,173,75,0.5);
+  animation: pulse-dot 2s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 4px rgba(28,173,75,0.4); }
+  50% { box-shadow: 0 0 12px rgba(28,173,75,0.7); }
+}
+
+.hero-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, var(--white) 0%, rgba(0,165,220,0.85) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 13.5px;
+  font-weight: 400;
+  opacity: 0.55;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* ══════════ FILTER BAR ══════════ */
+.filters {
+  max-width: 1440px;
+  margin: -22px auto 0;
+  padding: 0 44px;
+  position: relative;
+  z-index: 50;
+}
+
+.filter-card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--s-md);
+  border: 1px solid var(--border);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.fg {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fg-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--text-3);
+}
+
+.fg-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 5px 13px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+  color: var(--text-2);
+  outline: none;
+  user-select: none;
+}
+
+.chip:hover { border-color: var(--whu-blue); color: var(--whu-blue); }
+
+.chip.on {
+  background: var(--whu-blue);
+  color: var(--white);
+  border-color: var(--whu-blue);
+  box-shadow: 0 2px 8px rgba(5,70,150,0.3);
+}
+
+.chip.metric.on {
+  background: var(--whu-orange);
+  border-color: var(--whu-orange);
+  box-shadow: 0 2px 8px rgba(235,90,10,0.3);
+}
+
+.f-sel {
+  padding: 5px 30px 5px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.18s var(--ease);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23505459' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.f-sel:hover, .f-sel:focus { border-color: var(--whu-blue); }
+
+.f-spacer { flex: 1; }
+
+.f-reset {
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-3);
+  transition: all 0.18s var(--ease);
+  outline: none;
+}
+
+.f-reset:hover { border-color: var(--whu-orange); color: var(--whu-orange); }
+
+/* ══════════ MAIN ══════════ */
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 44px 48px;
+}
+
+/* ══════════ KPI STRIP ══════════ */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--s-xs);
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.kpi:hover {
+  box-shadow: var(--s-sm);
+  transform: translateY(-1px);
+}
+
+.kpi-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  border-radius: 0 2px 2px 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.kpi:hover .kpi-accent { opacity: 1 !important; }
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--text-3);
+}
+
+.kpi-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.kpi-delta.up { color: var(--whu-green); background: rgba(28,173,75,0.08); }
+.kpi-delta.dn { color: #D93025; background: rgba(217,48,37,0.06); }
+
+.kpi-note {
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+/* ══════════ SECTION LABELS ══════════ */
+.sec-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--whu-light-blue);
+  margin-bottom: 10px;
+  margin-top: 8px;
+}
+
+/* ══════════ TYPE EXPLORER (clickable cards with sparkline) ══════════ */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tc {
+  background: var(--card);
+  border-radius: var(--r);
+  border: 1.5px solid var(--border);
+  padding: 14px 14px 8px;
+  cursor: pointer;
+  transition: all 0.22s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.tc:hover {
+  box-shadow: var(--s-sm);
+  border-color: var(--border-h);
+  transform: translateY(-1px);
+}
+
+.tc.sel {
+  border-color: var(--whu-orange);
+  box-shadow: 0 0 0 1.5px var(--whu-orange), var(--s-sm);
+}
+
+.tc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.tc-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.tc-val {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.tc-delta {
+  font-size: 9.5px;
+  font-weight: 700;
+  margin-top: 4px;
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.tc-delta.up { color: var(--whu-green); background: rgba(28,173,75,0.08); }
+.tc-delta.dn { color: #D93025; background: rgba(217,48,37,0.06); }
+
+.tc-spark { height: 28px; margin-top: 6px; }
+.tc-spark canvas { width: 100% !important; height: 100% !important; }
+
+/* ══════════ CARD ══════════ */
+.card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--s-xs);
+  padding: 22px 24px;
+  transition: box-shadow 0.3s var(--ease);
+}
+
+.card:hover { box-shadow: var(--s-sm); }
+
+.card-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.card-t {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.2px;
+}
+
+.card-s {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.card-badge {
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  background: var(--whu-silver);
+  color: var(--whu-anthracite);
+  white-space: nowrap;
+}
+
+.tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--whu-silver);
+  color: var(--text-3);
+  font-size: 8.5px;
+  font-weight: 800;
+  cursor: help;
+  margin-left: 5px;
+  position: relative;
+}
+
+.tip::after {
+  content: attr(data-t);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  background: var(--text-1);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.15s var(--ease);
+  z-index: 10;
+  box-shadow: var(--s-md);
+}
+
+.tip:hover::after { opacity: 1; transform: translateX(-50%) scale(1); }
+
+.cw { position: relative; width: 100%; }
+.cw canvas { width: 100% !important; }
+
+/* ══════════ GRID LAYOUTS ══════════ */
+.g1 { display: grid; gap: 14px; margin-bottom: 14px; }
+.g1.full { grid-template-columns: 1fr; }
+.g1.split { grid-template-columns: 3fr 2fr; }
+.g1.half { grid-template-columns: 1fr 1fr; }
+.g1.tri { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ══════════ RADAR / POLAR AREA CONTAINER ══════════ */
+.polar-center { display: flex; justify-content: center; }
+
+/* ══════════ TABLE ══════════ */
+.tbl-card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--s-xs);
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.tbl-bar {
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.tbl-bar h3 { font-size: 14px; font-weight: 700; }
+
+.tbl-right { display: flex; align-items: center; gap: 10px; }
+
+.tbl-search {
+  padding: 5px 10px 5px 30px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  width: 180px;
+  transition: all 0.18s var(--ease);
+  background-image: url("data:image/svg+xml,%3Csvg width='13' height='13' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%238B92A0' stroke-width='2'/%3E%3Cpath d='M16 16L20 20' stroke='%238B92A0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 9px center;
+}
+
+.tbl-search:focus { border-color: var(--whu-blue); box-shadow: 0 0 0 3px rgba(5,70,150,0.07); }
+
+.row-ct { font-size: 10.5px; color: var(--text-3); font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+thead th {
+  padding: 10px 18px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--text-3);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+thead th:hover { color: var(--whu-blue); }
+thead th.sorted { color: var(--whu-blue); }
+thead th .si { margin-left: 3px; opacity: 0.35; font-size: 8px; }
+thead th.sorted .si { opacity: 1; }
+
+tbody tr { transition: background 0.15s; }
+tbody tr:hover { background: rgba(5,70,150,0.015); }
+tbody tr.hl { background: rgba(235,90,10,0.04); }
+
+tbody td {
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.td { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.bc { display: flex; align-items: center; gap: 8px; }
+
+.bt {
+  flex: 1;
+  height: 4px;
+  background: var(--whu-silver);
+  border-radius: 2px;
+  overflow: hidden;
+  min-width: 40px;
+}
+
+.bf {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s var(--ease);
+}
+
+.bv {
+  font-weight: 700;
+  min-width: 50px;
+  text-align: right;
+  font-size: 11.5px;
+}
+
+/* ══════════ FOOTER ══════════ */
+footer {
+  text-align: center;
+  padding: 32px 44px;
+  font-size: 11px;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+}
+
+footer strong { color: var(--whu-blue); font-weight: 700; }
+
+/* ══════════ ANIMATIONS ══════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim {
+  animation: fadeUp 0.5s var(--ease) forwards;
+  opacity: 0;
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width: 1200px) {
+  .type-grid { grid-template-columns: repeat(4, 1fr); }
+  .g1.split, .g1.half { grid-template-columns: 1fr; }
+  .g1.tri { grid-template-columns: 1fr 1fr; }
+  main, .hero-inner, .filters { padding-left: 24px; padding-right: 24px; }
+  .filters { padding: 0 24px; }
+}
+
+@media (max-width: 800px) {
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .type-grid { grid-template-columns: repeat(2, 1fr); }
+  .g1.tri { grid-template-columns: 1fr; }
+  .filter-card { flex-direction: column; align-items: stretch; }
+  .f-spacer { display: none; }
+  .hero-title { font-size: 24px; }
+  .hero-meta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-logo">WHU</div>
+        <div class="brand-sep"></div>
+        <div class="brand-name">Otto Beisheim School of Management</div>
+      </div>
+      <div class="hero-meta">
+        <span class="hero-tag">Data-Driven Decision Making</span>
+        <span class="hero-dot">Live Dashboard</span>
+      </div>
+    </div>
+    <h1 class="hero-title">Ireland <span>High-Growth Firm</span> Analysis</h1>
+    <p class="hero-desc">Interactive exploration of scaler types, growth trajectories, and classification rates across Irish firms from 2020 to 2024.</p>
+  </div>
+</div>
+
+<!-- ══════════ FILTER BAR ══════════ -->
+<div class="filters">
+  <div class="filter-card anim" style="animation-delay:0.08s">
+    <div class="fg">
+      <div class="fg-label">Period</div>
+      <div class="fg-row" id="yChips"></div>
+    </div>
+    <div class="fg">
+      <div class="fg-label">Metric</div>
+      <div class="fg-row" id="mChips">
+        <button class="chip metric on" data-m="Percentage">Share %</button>
+        <button class="chip metric" data-m="Number_1">Count</button>
+        <button class="chip metric" data-m="Observations">Obs.</button>
+      </div>
+    </div>
+    <div class="fg">
+      <div class="fg-label">Firm Type</div>
+      <select class="f-sel" id="tSel"><option value="">All Types</option></select>
+    </div>
+    <div class="f-spacer"></div>
+    <button class="f-reset" id="resetBtn">Reset All</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip anim" style="animation-delay:0.12s" id="kpiStrip"></div>
+
+  <!-- TYPE EXPLORER -->
+  <div class="sec-label anim" style="animation-delay:0.16s">Explore by Firm Type &mdash; click to highlight</div>
+  <div class="type-grid anim" style="animation-delay:0.18s" id="typeGrid"></div>
+
+  <!-- TREND LINE -->
+  <div class="g1 full anim" style="animation-delay:0.22s">
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Trend Evolution <span class="tip" data-t="Click any line to highlight a specific firm type">?</span></div>
+          <div class="card-s" id="lineSub">Share (%) by firm type across selected years</div>
+        </div>
+        <span class="card-badge" id="lineBadge">2020 – 2024</span>
+      </div>
+      <div class="cw"><canvas id="lineChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- BAR + DONUT + RADAR -->
+  <div class="g1 tri anim" style="animation-delay:0.26s">
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Ranking <span class="tip" data-t="Horizontal bar chart ranked by value">?</span></div>
+          <div class="card-s" id="barSub">2024 breakdown</div>
+        </div>
+      </div>
+      <div class="cw"><canvas id="barChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Composition <span class="tip" data-t="Proportion of firms classified as 1">?</span></div>
+          <div class="card-s" id="donutSub">Count share</div>
+        </div>
+        <span class="card-badge" id="donutBadge">n = 0</span>
+      </div>
+      <div class="cw polar-center"><canvas id="donutChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Radar Profile <span class="tip" data-t="Multi-axis comparison of all firm types for the latest year">?</span></div>
+          <div class="card-s" id="radarSub">Normalized view</div>
+        </div>
+      </div>
+      <div class="cw polar-center"><canvas id="radarChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- YOY + BUMP CHART -->
+  <div class="g1 half anim" style="animation-delay:0.3s">
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Year-over-Year Growth <span class="tip" data-t="% change in count vs previous year">?</span></div>
+          <div class="card-s">Change in company count from prior year</div>
+        </div>
+      </div>
+      <div class="cw"><canvas id="yoyChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Rank Shift <span class="tip" data-t="How each type's rank by count changes year to year">?</span></div>
+          <div class="card-s">Position by count across years (1 = highest)</div>
+        </div>
+      </div>
+      <div class="cw"><canvas id="bumpChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- STACKED -->
+  <div class="g1 full anim" style="animation-delay:0.34s">
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="card-t">Cumulative Landscape <span class="tip" data-t="Stacked area showing total count composition">?</span></div>
+          <div class="card-s">Stacked firm count over time</div>
+        </div>
+      </div>
+      <div class="cw"><canvas id="stackChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="tbl-card anim" style="animation-delay:0.38s">
+    <div class="tbl-bar">
+      <h3>Data Explorer</h3>
+      <div class="tbl-right">
+        <span class="row-ct" id="rowCt">40 records</span>
+        <input type="text" class="tbl-search" id="tblSearch" placeholder="Filter..." oninput="renderTable()">
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead id="tHead"></thead><tbody id="tBody"></tbody></table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>WHU &mdash; Otto Beisheim School of Management</strong> &bull; Ireland High-Growth Firm Analysis &bull; Data-Driven Decision Making
+</footer>
+
+<!-- ═══════════════════════════════ JS ═══════════════════════════════ -->
+<script>
+/* ━━━━━━━━ DATA ━━━━━━━━ */
+const D=[
+{Y:2020,T:"Consistent High Growth Firm",O:16094,N:423,P:0.02628308686467006},
+{Y:2020,T:"Consistent Hypergrower",O:16094,N:118,P:0.007331924940971791},
+{Y:2020,T:"Gazelle",O:16049,N:69,P:0.004299333291793881},
+{Y:2020,T:"HGF",O:16657,N:765,P:0.04592663744972084},
+{Y:2020,T:"Mature HGF",O:16049,N:49,P:0.003053149728955075},
+{Y:2020,T:"Scaler",O:16657,N:2359,P:0.1416221408416882},
+{Y:2020,T:"Scaleup",O:16049,N:69,P:0.004299333291793881},
+{Y:2020,T:"Superstar",O:16049,N:49,P:0.003053149728955075},
+{Y:2021,T:"Consistent High Growth Firm",O:17351,N:473,P:0.02726067661806236},
+{Y:2021,T:"Consistent Hypergrower",O:17351,N:127,P:0.007319462855166849},
+{Y:2021,T:"Gazelle",O:17300,N:68,P:0.003930635838150289},
+{Y:2021,T:"HGF",O:17936,N:822,P:0.04582961641391615},
+{Y:2021,T:"Mature HGF",O:17300,N:59,P:0.003410404624277457},
+{Y:2021,T:"Scaler",O:17936,N:2545,P:0.1418933987511151},
+{Y:2021,T:"Scaleup",O:17300,N:68,P:0.003930635838150289},
+{Y:2021,T:"Superstar",O:17300,N:59,P:0.003410404624277457},
+{Y:2022,T:"Consistent High Growth Firm",O:18304,N:637,P:0.03480113636363636},
+{Y:2022,T:"Consistent Hypergrower",O:18304,N:197,P:0.01076267482517483},
+{Y:2022,T:"Gazelle",O:18253,N:115,P:0.00630033419163973},
+{Y:2022,T:"HGF",O:18805,N:1074,P:0.05711247008774262},
+{Y:2022,T:"Mature HGF",O:18253,N:82,P:0.004492412206212677},
+{Y:2022,T:"Scaler",O:18805,N:3105,P:0.1651156607285297},
+{Y:2022,T:"Scaleup",O:18253,N:115,P:0.00630033419163973},
+{Y:2022,T:"Superstar",O:18253,N:82,P:0.004492412206212677},
+{Y:2023,T:"Consistent High Growth Firm",O:17826,N:1029,P:0.05772467182766745},
+{Y:2023,T:"Consistent Hypergrower",O:17826,N:315,P:0.01767081790642881},
+{Y:2023,T:"Gazelle",O:17775,N:167,P:0.00939521800281294},
+{Y:2023,T:"HGF",O:18498,N:1746,P:0.0943885825494648},
+{Y:2023,T:"Mature HGF",O:17775,N:148,P:0.008326300984528833},
+{Y:2023,T:"Scaler",O:18498,N:4512,P:0.2439182614336685},
+{Y:2023,T:"Scaleup",O:17775,N:167,P:0.00939521800281294},
+{Y:2023,T:"Superstar",O:17775,N:148,P:0.008326300984528833},
+{Y:2024,T:"Consistent High Growth Firm",O:16896,N:759,P:0.044921875},
+{Y:2024,T:"Consistent Hypergrower",O:16896,N:179,P:0.01059422348484848},
+{Y:2024,T:"Gazelle",O:16849,N:83,P:0.004926108374384237},
+{Y:2024,T:"HGF",O:17680,N:1543,P:0.08727375565610859},
+{Y:2024,T:"Mature HGF",O:16849,N:95,P:0.005638316814054247},
+{Y:2024,T:"Scaler",O:17680,N:4078,P:0.2306561085972851},
+{Y:2024,T:"Scaleup",O:16849,N:83,P:0.004926108374384237},
+{Y:2024,T:"Superstar",O:16849,N:95,P:0.005638316814054247}
+];
+
+// Map back to long names for table
+function fullRow(d){return{Year:d.Y,Type:d.T,Observations:d.O,Number_1:d.N,Percentage:d.P};}
+
+const YEARS=[2020,2021,2022,2023,2024];
+const TYPES=[...new Set(D.map(d=>d.T))].sort();
+
+const PAL={
+  'Consistent High Growth Firm':'#054696',
+  'Consistent Hypergrower':'#00A5DC',
+  'Gazelle':'#EB5A0A',
+  'HGF':'#1CAD4B',
+  'Mature HGF':'#006E78',
+  'Scaler':'#00AAB9',
+  'Scaleup':'#505459',
+  'Superstar':'#7B6CB2'
+};
+function tc(t){return PAL[t]||'#054696';}
+
+/* ━━━━━━━━ STATE ━━━━━━━━ */
+let sY=new Set(YEARS), sM='Percentage', sT='', hl='';
+let sortC=null, sortD=1;
+
+/* ━━━━━━━━ CHART CONFIG ━━━━━━━━ */
+Chart.defaults.font.family="'Inter',-apple-system,sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color='#7A8299';
+Chart.register(ChartDataLabels);
+
+const TT={backgroundColor:'#0A1628',titleFont:{family:"'Inter'",weight:'600',size:12},bodyFont:{family:"'Inter'",size:11},padding:12,cornerRadius:10,displayColors:true,boxPadding:4,caretSize:5};
+const GR={color:'rgba(224,228,235,0.6)',drawBorder:false};
+
+/* ━━━━━━━━ HELPERS ━━━━━━━━ */
+function ly(){const y=[...sY].sort();return y.length?y[y.length-1]:2024;}
+function py(){const y=[...sY].sort();return y.length>=2?y[y.length-2]:null;}
+function sy(){return[...sY].sort((a,b)=>a-b);}
+function at(){return sT?[sT]:TYPES;}
+function gv(r){return sM==='Percentage'?r.P*100:r[sM==='Number_1'?'N':'O'];}
+function fv(v){return sM==='Percentage'?v.toFixed(2)+'%':Math.round(v).toLocaleString();}
+function ml(){return sM==='Percentage'?'Share (%)':sM==='Number_1'?'Count':'Observations';}
+
+/* ━━━━━━━━ INIT CONTROLS ━━━━━━━━ */
+function initCtrl(){
+  const yc=document.getElementById('yChips');
+  const mkC=(txt,val)=>{const b=document.createElement('button');b.className='chip on';b.textContent=txt;b.dataset.y=val;b.onclick=()=>{if(val==='all'){sY.size===YEARS.length?sY.clear():sY=new Set(YEARS)}else{const n=+val;sY.has(n)?sY.delete(n):sY.add(n)}updY();render()};return b};
+  yc.appendChild(mkC('All','all'));
+  YEARS.forEach(y=>yc.appendChild(mkC(y,y)));
+
+  document.querySelectorAll('#mChips .chip').forEach(b=>{
+    b.onclick=()=>{sM=b.dataset.m;document.querySelectorAll('#mChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.m===sM));render()};
+  });
+
+  const ts=document.getElementById('tSel');
+  TYPES.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;ts.appendChild(o)});
+  ts.onchange=()=>{sT=ts.value;hl='';render()};
+
+  document.getElementById('resetBtn').onclick=()=>{
+    sY=new Set(YEARS);sM='Percentage';sT='';hl='';
+    document.getElementById('tSel').value='';
+    document.querySelectorAll('#mChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.m==='Percentage'));
+    updY();render();
+  };
+}
+
+function updY(){
+  document.querySelectorAll('#yChips .chip').forEach(b=>{
+    b.classList.toggle('on',b.dataset.y==='all'?sY.size===YEARS.length:sY.has(+b.dataset.y));
+  });
+}
+
+/* ━━━━━━━━ KPI ━━━━━━━━ */
+const KSVG=[
+  '<svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  '<svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg>',
+  '<svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  '<svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+];
+const KCOL=['#054696','#00A5DC','#EB5A0A','#00AAB9'];
+
+function renderKPI(){
+  const g=document.getElementById('kpiStrip');
+  const l=ly(),p=py(),ts=at();
+  const cur=D.filter(r=>r.Y===l&&ts.includes(r.T));
+  const prev=p?D.filter(r=>r.Y===p&&ts.includes(r.T)):[];
+  const tObs=cur.reduce((s,r)=>s+r.O,0);
+  const tN=cur.reduce((s,r)=>s+r.N,0);
+  const avgP=cur.length?cur.reduce((s,r)=>s+r.P,0)/cur.length:0;
+  const pN=prev.reduce((s,r)=>s+r.N,0);
+  const pP=prev.length?prev.reduce((s,r)=>s+r.P,0)/prev.length:0;
+  const dN=p&&pN?((tN-pN)/pN*100).toFixed(1):null;
+  const dP=p&&pP?((avgP-pP)/pP*100).toFixed(1):null;
+
+  const arr=v=>+v>=0?'<svg width="9" height="9" viewBox="0 0 10 10"><path d="M5 2L8 6H2Z" fill="currentColor"/></svg>':'<svg width="9" height="9" viewBox="0 0 10 10"><path d="M5 8L2 4H8Z" fill="currentColor"/></svg>';
+
+  const kpis=[
+    {l:'Reference Year',v:l,d:null,n:sY.size+' year'+(sY.size!==1?'s':'')+' selected'},
+    {l:'Total Observations',v:tObs.toLocaleString(),d:null,n:'Across '+ts.length+' types'},
+    {l:'Firms Classified',v:tN.toLocaleString(),d:dN,n:p?'vs '+p:''},
+    {l:'Avg Classification Rate',v:(avgP*100).toFixed(2)+'%',d:dP,n:p?'vs '+p:''}
+  ];
+
+  g.innerHTML=kpis.map((k,i)=>`
+    <div class="kpi">
+      <div class="kpi-accent" style="background:${KCOL[i]};opacity:0.7"></div>
+      <div class="kpi-top">
+        <div class="kpi-icon" style="background:${KCOL[i]}10;color:${KCOL[i]}">${KSVG[i]}</div>
+        <div class="kpi-lbl">${k.l}</div>
+      </div>
+      <div class="kpi-val">${k.v}</div>
+      <div class="kpi-foot">
+        ${k.d!==null?`<span class="kpi-delta ${+k.d>=0?'up':'dn'}">${arr(k.d)} ${Math.abs(+k.d)}%</span>`:''}
+        <span class="kpi-note">${k.n}</span>
+      </div>
+    </div>`).join('');
+}
+
+/* ━━━━━━━━ TYPE EXPLORER ━━━━━━━━ */
+let sparkI=[];
+
+function renderTypes(){
+  const g=document.getElementById('typeGrid');
+  sparkI.forEach(c=>c.destroy());sparkI=[];
+  const l=ly(),p=py(),ts=at();
+
+  g.innerHTML=ts.map((t,i)=>{
+    const row=D.find(r=>r.Y===l&&r.T===t);
+    const prev=p?D.find(r=>r.Y===p&&r.T===t):null;
+    const v=row?gv(row):0;
+    const d=prev&&gv(prev)?((gv(row)-gv(prev))/(gv(prev)||1)*100).toFixed(1):null;
+    return `
+      <div class="tc${hl===t?' sel':''}" data-t="${t}" onclick="doHL('${t.replace(/'/g,"\\'")}')">
+        <div class="tc-dot" style="background:${tc(t)}"></div>
+        <div class="tc-name" title="${t}">${t}</div>
+        <div class="tc-val">${fv(v)}</div>
+        ${d!==null?`<div class="tc-delta ${+d>=0?'up':'dn'}">${+d>=0?'+':''}${d}%</div>`:''}
+        <div class="tc-spark"><canvas id="sp${i}"></canvas></div>
+      </div>`;
+  }).join('');
+
+  ts.forEach((t,i)=>{
+    const yrs=sy();
+    const vals=yrs.map(y=>{const r=D.find(x=>x.Y===y&&x.T===t);return r?gv(r):null});
+    const cv=document.getElementById('sp'+i);
+    if(!cv)return;
+    const c=new Chart(cv,{
+      type:'line',
+      data:{labels:yrs,datasets:[{data:vals,borderColor:tc(t),backgroundColor:tc(t)+'12',borderWidth:1.5,pointRadius:0,tension:0.4,fill:true}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false},datalabels:{display:false}},scales:{x:{display:false},y:{display:false}},interaction:{intersect:false}}
+    });
+    sparkI.push(c);
+  });
+}
+
+function doHL(t){hl=hl===t?'':t;render();}
+
+/* ━━━━━━━━ LINE CHART ━━━━━━━━ */
+let lineI;
+function renderLine(){
+  const ctx=document.getElementById('lineChart').getContext('2d');
+  if(lineI)lineI.destroy();
+  const ts=at(),yrs=sy();
+  document.getElementById('lineSub').textContent=ml()+' by firm type across selected years';
+  document.getElementById('lineBadge').textContent=yrs.length?yrs[0]+' \u2013 '+yrs[yrs.length-1]:'—';
+
+  const ds=ts.map(t=>{
+    const dimmed=hl&&hl!==t;
+    return{
+      label:t,
+      data:yrs.map(y=>{const r=D.find(x=>x.Y===y&&x.T===t);return r?gv(r):null}),
+      borderColor:dimmed?tc(t)+'25':tc(t),
+      backgroundColor:tc(t)+'0A',
+      borderWidth:hl===t?3.5:2,
+      pointRadius:hl===t?6:3.5,
+      pointHoverRadius:7,
+      pointBackgroundColor:'#fff',
+      pointBorderColor:dimmed?tc(t)+'25':tc(t),
+      pointBorderWidth:2,
+      tension:0.38,
+      fill:ts.length===1,
+      order:hl===t?0:1
+    };
+  });
+
+  lineI=new Chart(ctx,{
+    type:'line',data:{labels:yrs,datasets:ds},
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:2.6,
+      interaction:{mode:'index',intersect:false},
+      animation:{duration:600,easing:'easeOutQuart'},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:18,font:{size:10.5,weight:'500'}}},
+        tooltip:{...TT,callbacks:{label:it=>'  '+it.dataset.label+': '+fv(it.raw)}},
+        datalabels:{display:false}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{weight:'600',size:12}}},
+        y:{grid:GR,ticks:{callback:v=>sM==='Percentage'?v.toFixed(0)+'%':v.toLocaleString()},beginAtZero:true}
+      },
+      onClick(e,el){if(el.length){const t=ts[el[0].datasetIndex];hl=hl===t?'':t;render()}}
+    }
+  });
+}
+
+/* ━━━━━━━━ BAR (horizontal) ━━━━━━━━ */
+let barI;
+function renderBar(){
+  const ctx=document.getElementById('barChart').getContext('2d');
+  if(barI)barI.destroy();
+  const l=ly(),ts=at();
+  const rows=ts.map(t=>({t,r:D.find(x=>x.Y===l&&x.T===t)})).filter(x=>x.r);
+  rows.sort((a,b)=>gv(b.r)-gv(a.r));
+  document.getElementById('barSub').textContent=l+' — '+ml();
+
+  barI=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:rows.map(x=>x.t),
+      datasets:[{data:rows.map(x=>gv(x.r)),
+        backgroundColor:rows.map(x=>{
+          if(hl&&hl!==x.t) return tc(x.t)+'20';
+          // gradient-like via pattern
+          return tc(x.t)+'cc';
+        }),
+        borderColor:rows.map(x=>tc(x.t)),
+        borderWidth:1,borderRadius:5,borderSkipped:false,barPercentage:0.72
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:1.15,indexAxis:'y',
+      animation:{duration:500,easing:'easeOutQuart'},
+      plugins:{
+        legend:{display:false},
+        tooltip:{...TT,callbacks:{title:it=>[rows[it[0].dataIndex].t],label:it=>'  '+ml()+': '+fv(it.raw)}},
+        datalabels:{anchor:'end',align:'end',offset:4,font:{size:10,weight:'700',family:"'Inter'"},color:'#505459',formatter:v=>fv(v)}
+      },
+      scales:{
+        y:{grid:{display:false},ticks:{font:{size:10,weight:'500'},crossAlign:'far',callback:function(v,i){const lbl=rows[i].t;return lbl.length>16?lbl.slice(0,14)+'…':lbl;}}},
+        x:{grid:GR,ticks:{callback:v=>sM==='Percentage'?v.toFixed(0)+'%':v.toLocaleString()},beginAtZero:true}
+      },
+      onClick(e,el){if(el.length){const t=rows[el[0].index].t;hl=hl===t?'':t;render()}}
+    }
+  });
+}
+
+/* ━━━━━━━━ DONUT ━━━━━━━━ */
+let donutI;
+function renderDonut(){
+  const ctx=document.getElementById('donutChart').getContext('2d');
+  if(donutI)donutI.destroy();
+  const l=ly(),ts=at();
+  const data=ts.map(t=>{const r=D.find(x=>x.Y===l&&x.T===t);return r?r.N:0});
+  const tot=data.reduce((a,b)=>a+b,0);
+  document.getElementById('donutSub').textContent='Count proportion — '+l;
+  document.getElementById('donutBadge').textContent='n = '+tot.toLocaleString();
+
+  donutI=new Chart(ctx,{
+    type:'doughnut',
+    data:{labels:ts,datasets:[{data,
+      backgroundColor:ts.map(t=>hl&&hl!==t?tc(t)+'25':tc(t)+'dd'),
+      borderColor:'#fff',borderWidth:2.5,hoverOffset:8,hoverBorderWidth:3}]},
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:1.15,cutout:'66%',
+      animation:{animateRotate:true,duration:700},
+      plugins:{
+        legend:{display:false},
+        tooltip:{...TT,callbacks:{label:it=>{const p=tot?(it.raw/tot*100).toFixed(1):0;return'  '+it.label+': '+it.raw.toLocaleString()+' ('+p+'%)';}}},
+        datalabels:{display:false}
+      },
+      onClick(e,el){if(el.length){const t=ts[el[0].index];hl=hl===t?'':t;render()}}
+    },
+    plugins:[{id:'ctr',afterDraw(ch){
+      const{ctx:c,width:w,height:h}=ch;c.save();
+      c.font="800 20px 'Inter'";c.fillStyle='#0A1628';c.textAlign='center';c.textBaseline='bottom';
+      c.fillText(tot.toLocaleString(),w/2,h/2+2);
+      c.font="500 9px 'Inter'";c.fillStyle='#7A8299';c.textBaseline='top';
+      c.fillText('Total Firms',w/2,h/2+6);c.restore();
+    }}]
+  });
+}
+
+/* ━━━━━━━━ RADAR ━━━━━━━━ */
+let radarI;
+function renderRadar(){
+  const ctx=document.getElementById('radarChart').getContext('2d');
+  if(radarI)radarI.destroy();
+  const l=ly(),ts=at();
+  document.getElementById('radarSub').textContent='Normalized — '+l;
+
+  // Normalize each metric to 0-100 for radar
+  const maxN=Math.max(...ts.map(t=>{const r=D.find(x=>x.Y===l&&x.T===t);return r?r.N:0}),1);
+  const maxP=Math.max(...ts.map(t=>{const r=D.find(x=>x.Y===l&&x.T===t);return r?r.P:0}),0.001);
+  const maxO=Math.max(...ts.map(t=>{const r=D.find(x=>x.Y===l&&x.T===t);return r?r.O:0}),1);
+
+  // Show latest year + one prior for comparison
+  const p=py();
+  const years=p?[p,l]:[l];
+
+  const ds=years.map((y,yi)=>({
+    label:String(y),
+    data:ts.map(t=>{const r=D.find(x=>x.Y===y&&x.T===t);return r?gv(r):0;}),
+    borderColor:yi===0?'rgba(5,70,150,0.35)':'#054696',
+    backgroundColor:yi===0?'rgba(5,70,150,0.03)':'rgba(5,70,150,0.08)',
+    borderWidth:yi===0?1.5:2.5,
+    pointRadius:yi===0?2:4,
+    pointBackgroundColor:yi===0?'rgba(5,70,150,0.3)':'#054696',
+    pointBorderColor:yi===0?'transparent':'#fff',
+    pointBorderWidth:yi===0?0:2,
+    borderDash:yi===0?[4,3]:[],
+  }));
+
+  radarI=new Chart(ctx,{
+    type:'radar',
+    data:{labels:ts.map(t=>t.length>14?t.slice(0,12)+'…':t),datasets:ds},
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:1.15,
+      animation:{duration:600},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:14,font:{size:10,weight:'500'}}},
+        tooltip:{...TT,callbacks:{label:it=>'  '+it.dataset.label+': '+fv(it.raw)}},
+        datalabels:{display:false}
+      },
+      scales:{
+        r:{
+          angleLines:{color:'rgba(224,228,235,0.5)'},
+          grid:{color:'rgba(224,228,235,0.5)'},
+          ticks:{display:false},
+          pointLabels:{font:{size:9,weight:'600'},color:'#505459'}
+        }
+      }
+    }
+  });
+}
+
+/* ━━━━━━━━ YOY GROWTH ━━━━━━━━ */
+let yoyI;
+function renderYoY(){
+  const ctx=document.getElementById('yoyChart').getContext('2d');
+  if(yoyI)yoyI.destroy();
+  const ts=at(),yrs=sy();
+  const gy=yrs.filter(y=>yrs.includes(y-1));
+
+  const ds=ts.map(t=>({
+    label:t,
+    data:gy.map(y=>{
+      const c=D.find(r=>r.Y===y&&r.T===t),p=D.find(r=>r.Y===(y-1)&&r.T===t);
+      return c&&p&&p.N?((c.N-p.N)/p.N*100):null;
+    }),
+    backgroundColor:hl&&hl!==t?tc(t)+'15':tc(t)+'bb',
+    borderColor:hl&&hl!==t?tc(t)+'20':tc(t),
+    borderWidth:1,borderRadius:4,borderSkipped:false
+  }));
+
+  yoyI=new Chart(ctx,{
+    type:'bar',data:{labels:gy.map(y=>y+' vs '+(y-1)),datasets:ds},
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:1.6,
+      animation:{duration:500},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:14,font:{size:10,weight:'500'}}},
+        tooltip:{...TT,callbacks:{label:it=>{if(it.raw===null)return'  '+it.dataset.label+': N/A';return'  '+it.dataset.label+': '+(it.raw>=0?'+':'')+it.raw.toFixed(1)+'%';}}},
+        datalabels:{display:false}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{weight:'600',size:11}}},
+        y:{grid:GR,ticks:{callback:v=>(v>=0?'+':'')+v+'%'}}
+      }
+    }
+  });
+}
+
+/* ━━━━━━━━ BUMP (RANK) CHART ━━━━━━━━ */
+let bumpI;
+function renderBump(){
+  const ctx=document.getElementById('bumpChart').getContext('2d');
+  if(bumpI)bumpI.destroy();
+  const ts=at(),yrs=sy();
+
+  // Compute ranks per year (1 = highest count)
+  const ranks={};
+  yrs.forEach(y=>{
+    const rows=ts.map(t=>{const r=D.find(x=>x.Y===y&&x.T===t);return{t,n:r?r.N:0};}).sort((a,b)=>b.n-a.n);
+    rows.forEach((r,i)=>{if(!ranks[r.t])ranks[r.t]=[];ranks[r.t].push(i+1);});
+  });
+
+  const ds=ts.map(t=>({
+    label:t,
+    data:ranks[t]||[],
+    borderColor:hl&&hl!==t?tc(t)+'25':tc(t),
+    backgroundColor:tc(t)+'08',
+    borderWidth:hl===t?3.5:2,
+    pointRadius:hl===t?6:4,
+    pointHoverRadius:7,
+    pointBackgroundColor:'#fff',
+    pointBorderColor:hl&&hl!==t?tc(t)+'25':tc(t),
+    pointBorderWidth:2,
+    tension:0.35,
+    fill:false,
+    order:hl===t?0:1
+  }));
+
+  bumpI=new Chart(ctx,{
+    type:'line',data:{labels:yrs,datasets:ds},
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:1.6,
+      interaction:{mode:'index',intersect:false},
+      animation:{duration:600},
+      plugins:{
+        legend:{display:false},
+        tooltip:{...TT,callbacks:{label:it=>'  '+it.dataset.label+': Rank #'+it.raw}},
+        datalabels:{display:false}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{weight:'600',size:12}}},
+        y:{reverse:true,grid:GR,ticks:{stepSize:1,callback:v=>'#'+v},min:1,max:ts.length,title:{display:true,text:'Rank',font:{size:10,weight:'600'},color:'#7A8299'}}
+      },
+      onClick(e,el){if(el.length){const t=ts[el[0].datasetIndex];hl=hl===t?'':t;render()}}
+    }
+  });
+}
+
+/* ━━━━━━━━ STACKED AREA ━━━━━━━━ */
+let stackI;
+function renderStack(){
+  const ctx=document.getElementById('stackChart').getContext('2d');
+  if(stackI)stackI.destroy();
+  const ts=at(),yrs=sy();
+
+  const ds=ts.map(t=>({
+    label:t,
+    data:yrs.map(y=>{const r=D.find(x=>x.Y===y&&x.T===t);return r?r.N:0}),
+    backgroundColor:tc(t)+'77',
+    borderColor:tc(t),
+    borderWidth:1.5,fill:true,tension:0.38,
+    pointRadius:3,pointHoverRadius:6,
+    pointBackgroundColor:'#fff',pointBorderColor:tc(t),pointBorderWidth:2
+  }));
+
+  stackI=new Chart(ctx,{
+    type:'line',data:{labels:yrs,datasets:ds},
+    options:{
+      responsive:true,maintainAspectRatio:true,aspectRatio:2.8,
+      interaction:{mode:'index',intersect:false},
+      animation:{duration:600},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:18,font:{size:10.5,weight:'500'}}},
+        tooltip:{...TT,callbacks:{label:it=>'  '+it.dataset.label+': '+it.raw.toLocaleString()}},
+        datalabels:{display:false},
+        filler:{propagate:true}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{weight:'600',size:12}}},
+        y:{stacked:true,grid:GR,ticks:{callback:v=>v.toLocaleString()},beginAtZero:true}
+      }
+    }
+  });
+}
+
+/* ━━━━━━━━ TABLE ━━━━━━━━ */
+function renderTable(){
+  const search=document.getElementById('tblSearch').value.toLowerCase();
+  const ts=at();
+  let data=D.filter(r=>sY.has(r.Y)&&ts.includes(r.T));
+  if(search)data=data.filter(r=>r.T.toLowerCase().includes(search));
+  if(sortC){
+    data.sort((a,b)=>{
+      const ak=sortC==='Type'?a.T:sortC==='Year'?a.Y:sortC==='Observations'?a.O:sortC==='Number_1'?a.N:a.P;
+      const bk=sortC==='Type'?b.T:sortC==='Year'?b.Y:sortC==='Observations'?b.O:sortC==='Number_1'?b.N:b.P;
+      if(typeof ak==='string')return ak.localeCompare(bk)*sortD;
+      return(ak-bk)*sortD;
+    });
+  }
+  document.getElementById('rowCt').textContent=data.length+' record'+(data.length!==1?'s':'');
+  const mxP=Math.max(...data.map(r=>r.P),0.001);
+
+  const cols=[
+    {k:'Year',l:'Year'},{k:'Type',l:'Firm Type'},{k:'Observations',l:'Observations'},{k:'Number_1',l:'Count (=1)'},{k:'Percentage',l:'Share'}
+  ];
+
+  document.getElementById('tHead').innerHTML='<tr>'+cols.map(c=>
+    '<th class="'+(sortC===c.k?'sorted':'')+'" onclick="doSort(\''+c.k+'\')">'+c.l+'<span class="si">'+(sortC===c.k?(sortD===1?'\u25B2':'\u25BC'):'\u2195')+'</span></th>'
+  ).join('')+'</tr>';
+
+  document.getElementById('tBody').innerHTML=data.map(r=>{
+    const h=hl===r.T?' hl':'';
+    return '<tr class="'+h+'">'+
+      '<td style="font-weight:700;color:var(--whu-blue)">'+r.Y+'</td>'+
+      '<td><span class="tt" style="background:'+tc(r.T)+'0D;color:'+tc(r.T)+'"><span class="td" style="background:'+tc(r.T)+'"></span>'+r.T+'</span></td>'+
+      '<td>'+r.O.toLocaleString()+'</td>'+
+      '<td style="font-weight:700">'+r.N.toLocaleString()+'</td>'+
+      '<td><div class="bc"><span class="bv">'+(r.P*100).toFixed(2)+'%</span><div class="bt"><div class="bf" style="width:'+(r.P/mxP*100).toFixed(1)+'%;background:'+tc(r.T)+'"></div></div></div></td>'+
+    '</tr>';
+  }).join('');
+}
+
+function doSort(c){if(sortC===c)sortD*=-1;else{sortC=c;sortD=1;}renderTable();}
+
+/* ━━━━━━━━ RENDER ALL ━━━━━━━━ */
+function render(){
+  renderKPI();
+  renderTypes();
+  renderLine();
+  renderBar();
+  renderDonut();
+  renderRadar();
+  renderYoY();
+  renderBump();
+  renderStack();
+  renderTable();
+}
+
+/* ━━━━━━━━ BOOT ━━━━━━━━ */
+initCtrl();
+render();
+</script>
+</body>
+</html>
